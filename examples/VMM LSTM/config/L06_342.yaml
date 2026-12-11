@@ -1,0 +1,49 @@
+datasources:
+- data_type: observed_historical
+  import_adapter: fewswebservice
+  location_ids:
+  - L06_342
+  module_instance_id: ImportWiski
+  parameter_ids:
+  - H.meting
+  source_id: observed
+- data_type: simulated_forecast_single
+  import_adapter: fewswebservice
+  location_ids:
+  - L06_342
+  module_instance_id: RunCMOperationeelZwalm
+  parameter_ids:
+  - H.sim
+  source_id: simulated
+general:
+  lead_times:
+    unit: h
+    values:
+    - 6
+    - 12
+    - 24
+    - 48
+  verification_pairs:
+  - id: H
+    observations_source_id: observed
+    simulations_source_id: simulated
+    variable: H
+  verification_period:
+    dimension: forecast_reference_time
+    end: '2026-12-11T00:00:00Z'
+    start: '2026-12-05T00:00:00Z'
+id_mapping:
+  variable:
+    H:
+      observed: H.meting
+      simulated: H.sim
+scores:
+- reduce_dims:
+  - forecast_reference_time
+  score_adapter: continuous_scores
+  scores:
+  - mae
+  - nse
+  - mse
+  - additive_bias
+version: v0

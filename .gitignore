@@ -169,3 +169,6 @@ cython_debug/
 
 # Project cache
 .verification_cache
+
+# Results folder
+results/
